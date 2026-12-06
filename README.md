@@ -13,7 +13,7 @@ Prompt de référence : `C:\Users\HP\Documents\application de fiche de presence.
 | 3 | Fiche du jour et signature (en ligne puis hors ligne), fiche au format papier, historique | **Terminée** (voir étape 4) |
 | 4 | Tableau de bord coordinateur en temps réel (indicateurs, listes, actions tracées, archives, impression A4) | **Terminée** (voir étape 5) |
 | 5 | Exports Excel (exceljs) puis Google Sheets (Drive du coordinateur) | **Terminée** (103 tests d'export ; navigateur 164 OK) |
-| 6 | Régularité, anomalies et alertes (calcul déjà fait en base à l'étape 1) | Interface à faire |
+| 6 | Régularité, anomalies et alertes (écran Régularité, notifications sur téléphone) | **Terminée** (test-notif 67, test-sql 184, navigateur 185) |
 | 7 | Tests de bout en bout, guide, données de démonstration | À faire |
 
 ## Arborescence
@@ -31,7 +31,8 @@ registre-presence-belinga/
 │     └─ pages/                    connexion, PIN, consentement, inscription, attente, téléphone, accueil,
 │                                  signer, fiche, historique, coord/
 ├─ supabase/
-│  ├─ migrations/0001 … 0007       base de données (0005 = comptes PIN + stockage privé, 0006 = search_path, 0007 = exports)
+│  ├─ migrations/0001 … 0008       base de données (0005 = comptes PIN + stockage privé, 0006 = search_path, 0007 = exports, 0008 = régularité et notifications)
+│  ├─ functions/presence-notifier/ notifications Web Push (webpush.ts, traitement.ts, index.ts)
 │  ├─ functions/presence-export/   rapports Excel + Google (excel.ts, google.ts, traitement.ts, index.ts, deno.json)
 │  └─ functions/presence-auth/     création de compte, connexion par PIN, blocage, réinitialisation
 ├─ tests/                          base locale PGlite, faux Supabase, tests SQL / serveur / navigateur Edge
@@ -44,7 +45,7 @@ registre-presence-belinga/
 ```
 cd C:\Projets\registre-presence-belinga
 npm install
-npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:app)
+npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:notif, test:app)
 npm run dev         (aperçu sur le PC : http://localhost:5173)
 ```
 
@@ -191,6 +192,27 @@ logo tiré de la photo de la fiche papier.
    à saisir soi-même, jamais par message).
 6. Dans l'application : « Fiches et rapports » › **Connecter mon Google Drive**.
 
+## Étape 6 : choix faits
+
+37. **Le calcul existait déjà** (étape 1, `presence.recalcul_scores_regularite`, après chaque clôture de 10h00) :
+    score sur 100 = présence 30 j × 0,65 + ponctualité 30 j × 0,25 + 10 points sans anomalie (−2 par anomalie) ;
+    Régulier ≥ 85, À surveiller 60-84, Irrégulier < 60 ; « Nouveau » tant qu'il n'y a aucune fiche clôturée.
+    Anomalies : absences répétées le même jour de la semaine (≥ 3 et au moins la moitié), signatures dans les
+    15 dernières minutes (≥ 3 en 30 j), visage peu ressemblant (≥ 2), hors zone, heure du téléphone suspecte,
+    position GPS simulée, même téléphone que d'autres chauffeurs. Alertes : 3 absences en 7 jours, passage en Irrégulier.
+38. **Écran « Régularité »** (onglet du coordinateur) : du score le plus bas au plus haut, filtres par classement,
+    entreprise et nom ; fiche de chaque chauffeur avec les 90 derniers jours en couleurs, absences par jour de la
+    semaine, anomalies, dernières alertes, boutons Appeler / WhatsApp ; bouton « Recalculer maintenant ».
+39. **Notifications sur le téléphone (Web Push, gratuit, sans SMS)** : chaque utilisateur les active lui-même
+    (bouton sur l'accueil du chauffeur et sur le tableau de bord). Chauffeurs : ouverture de la fiche (04h00) et
+    rappel de 09h30. Coordinateurs : alertes graves, inscriptions et changements de téléphone à valider.
+    Sur iPhone : seulement si l'application est ajoutée à l'écran d'accueil (limite d'Apple, message affiché).
+40. **Clés de notification (VAPID)** créées par la fonction `presence-notifier` à son premier appel et rangées
+    dans le Vault : personne n'a de clé à copier. Contact VAPID = adresse de l'application (aucun e-mail).
+41. **Envoi** : toutes les 5 minutes s'il y a quelque chose à envoyer ; 3 essais puis alerte à l'administrateur ;
+    téléphone désinstallé → abonnement retiré ; message de plus de 6 h non envoyé → abandonné (plus utile) ;
+    au plus 5 téléphones par compte. Le chiffrement (RFC 8291) est écrit sans bibliothèque et vérifié par le test.
+
 ## Mise en ligne
 
 **En ligne depuis le 06/12/2026 (version 0.3.0)** : https://belinga-logistique.github.io/registre-presence/
@@ -209,6 +231,8 @@ Reste à faire (tableau de bord Supabase, par l'utilisateur) :
 4. Étape 5 : migration 0007, fonction `presence-export` (verify_jwt désactivé, avec `deno.json`), secret Vault
    `presence_url_fonctions` = `https://pgoesbhdbmnjscmvsflv.supabase.co/functions/v1` ; puis la configuration Google
    ci-dessus. Le secret `presence_cle_service` n'est plus utilisé.
+5. Étape 6 : migration 0008, fonction `presence-notifier` (verify_jwt désactivé), puis
+   `select presence.appeler_edge('notifier')` une fois pour créer les clés de notification.
 
 Mise à jour de l'application : `npm run build`, copier `dist/` dans la copie locale du dépôt public, puis commit + push.
 Toute évolution de la base : nouveau fichier `supabase/migrations/00NN_….sql`, testé, puis appliqué avec accord.
