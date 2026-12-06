@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide coordinateur — Registre de présence Belinga</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; margin: 0 auto; max-width: 190mm; font-size: 10.5pt; line-height: 1.35; padding: 8px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e2a6b; padding-bottom: 6px; margin-bottom: 8px; }
+  h1 { font-size: 17pt; margin: 0; color: #1e2a6b; }
+  header p { margin: 2px 0 0; color: #4b5563; }
+  .lien { font-family: Consolas, monospace; font-weight: bold; font-size: 11pt; color: #1e2a6b; }
+  h2 { font-size: 12pt; margin: 9px 0 4px; color: #fff; background: #1e2a6b; padding: 3px 8px; border-radius: 4px; }
+  ol, ul { margin: 3px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .encadre { border: 2px solid #16a34a; background: #f0fdf4; border-radius: 6px; padding: 6px 9px; margin-top: 8px; }
+  .alerte { border: 2px solid #dc2626; background: #fef2f2; border-radius: 6px; padding: 6px 9px; margin-top: 8px; }
+  b.bouton { background: #1e2a6b; color: #fff; padding: 0 5px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; margin-top: 3px; }
+  td { border: 1px solid #d1d5db; padding: 3px 6px; vertical-align: top; }
+  td:first-child { font-weight: 600; width: 34%; }
+  footer { margin-top: 8px; font-size: 8.5pt; color: #6b7280; text-align: center; }
+  @media print { body { padding: 0; } h2, b.bouton { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .encadre, .alerte { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Registre de présence — Guide coordinateur</h1>
+    <p>Coordinateur logistique VL · Belinga · sur PC ou téléphone</p>
+  </div>
+  <div style="text-align:right">Adresse :<br><span class="lien">belinga-logistique.github.io/registre-presence/#/coordinateur</span></div>
+</header>
+
+<div class="deux">
+<div>
+  <h2>Connexion</h2>
+  <p>Ouvrez l'adresse ci-dessus et connectez-vous avec votre <b>e-mail et mot de passe</b> (remis en main propre). L'application a 4 onglets : <b>Aujourd'hui · Chauffeurs · Régularité · Fiches et rapports</b>.</p>
+
+  <h2>La journée (tout est automatique)</h2>
+  <table>
+    <tr><td>03h00</td><td>La fiche du jour est préparée.</td></tr>
+    <tr><td>04h00</td><td>Ouverture : les chauffeurs sont prévenus.</td></tr>
+    <tr><td>06h00</td><td>Après cette heure, une signature est « En retard ».</td></tr>
+    <tr><td>09h30</td><td>Rappel aux chauffeurs qui n'ont pas signé.</td></tr>
+    <tr><td>10h00</td><td>Clôture, puis rapport <b>Excel</b> (et Google Sheet si Google est connecté).</td></tr>
+  </table>
+
+  <h2>Onglet « Aujourd'hui »</h2>
+  <ul>
+    <li>Compteurs : <b>ont signé, pas encore signé, en retard, à vérifier</b>, taux de présence. Mise à jour toutes les 15 s.</li>
+    <li>Pour un absent : <b>Appeler</b> ou <b>WhatsApp</b> en un geste.</li>
+    <li><b class="bouton">Justifier</b> : congé, maladie, repos, mission (motif obligatoire).</li>
+    <li><b class="bouton">Présence manuelle</b> : chauffeur présent sans téléphone (motif obligatoire, tracé).</li>
+    <li>Signatures <b>« À vérifier »</b> (photo, GPS, horloge, hors ligne) : regardez la photo puis <b>Valider</b> ou <b>Rejeter</b>.</li>
+    <li><b>Imprimer la fiche</b> : même présentation que la fiche papier.</li>
+    <li>Oubli après 10h00 : <b>Rouvrir la fiche</b> (le jour même, 12 h au plus, motif obligatoire).</li>
+  </ul>
+</div>
+
+<div>
+  <h2>Onglet « Chauffeurs »</h2>
+  <ul>
+    <li><b>Nouvelles inscriptions</b> : comparez la photo avec la personne, puis <b>Valider</b> ou <b>Refuser</b>.</li>
+    <li><b>Nouveau téléphone</b> : <b class="bouton">Valider le téléphone</b> seulement après avoir vu le chauffeur.</li>
+    <li><b>Code PIN oublié</b> : un code provisoire s'affiche. Remettez-le <b>en main propre, jamais par WhatsApp</b>. Le chauffeur le change à la connexion.</li>
+    <li><b>Téléphone perdu</b> : délie le téléphone. <b>Suspendre</b> / <b>Réactiver</b> : départ ou retour d'un chauffeur.</li>
+  </ul>
+
+  <h2>Onglet « Régularité »</h2>
+  <p>Score sur 100 par chauffeur (présence, ponctualité, anomalies), recalculé chaque jour après 10h00 :
+    <b style="color:#15803d">Régulier</b> · <b style="color:#c2410c">À surveiller</b> · <b style="color:#b91c1c">Irrégulier</b>.
+    Touchez un chauffeur pour voir son calendrier sur 90 jours, ses jours d'absence et ses alertes.</p>
+
+  <h2>Onglet « Fiches et rapports »</h2>
+  <ul>
+    <li>Toutes les fiches passées : <b>Voir / imprimer</b>, <b>⬇ Excel</b>, lien <b>Google Sheet</b>.</li>
+    <li>Rapport de la semaine : automatique le dimanche à 19h00, ou à la demande.</li>
+    <li><b>Google Drive</b> : connectez une fois le compte Google du service.</li>
+    <li><b>Journal des actions</b> : qui a fait quoi, quand.</li>
+  </ul>
+
+  <h2>Alertes et notifications</h2>
+  <p>Touchez <b class="bouton">Activer les notifications</b> sur votre téléphone : absences répétées (3 en 7 jours), inscriptions à valider, changements de téléphone, signatures suspectes.</p>
+</div>
+</div>
+
+<div class="alerte">
+  <b>Règles :</b> toute décision (validation, rejet, présence manuelle, réouverture) demande un <b>motif</b> et reste dans le journal. Une fiche clôturée ne se modifie plus.
+  Mots de passe et codes PIN : <b>en main propre, jamais par WhatsApp</b>.
+</div>
+<footer>Registre de présence chauffeurs — Belinga · Heures : heure du Gabon (Libreville)</footer>
+</body>
+</html>

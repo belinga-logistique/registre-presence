@@ -14,7 +14,7 @@ Prompt de référence : `C:\Users\HP\Documents\application de fiche de presence.
 | 4 | Tableau de bord coordinateur en temps réel (indicateurs, listes, actions tracées, archives, impression A4) | **Terminée** (voir étape 5) |
 | 5 | Exports Excel (exceljs) puis Google Sheets (Drive du coordinateur) | **Terminée** (103 tests d'export ; navigateur 164 OK) |
 | 6 | Régularité, anomalies et alertes (écran Régularité, notifications sur téléphone) | **Terminée** (test-notif 67, test-sql 184, navigateur 185) |
-| 7 | Tests de bout en bout, guide, données de démonstration | À faire |
+| 7 | Tests de bout en bout, README, guides d'une page, données de démonstration, `.env.example` | **Terminée** (630 tests : sql 184, auth 73, export 104, notif 67, démo 17, navigateur 185) |
 
 ## Arborescence
 
@@ -35,8 +35,12 @@ registre-presence-belinga/
 │  ├─ functions/presence-notifier/ notifications Web Push (webpush.ts, traitement.ts, index.ts)
 │  ├─ functions/presence-export/   rapports Excel + Google (excel.ts, google.ts, traitement.ts, index.ts, deno.json)
 │  └─ functions/presence-auth/     création de compte, connexion par PIN, blocage, réinitialisation
-├─ tests/                          base locale PGlite, faux Supabase, tests SQL / serveur / navigateur Edge
-├─ outils/                         extraction du logo depuis la photo de la fiche, icônes
+│  └─ demo/donnees_demo.sql        données de démonstration FICTIVES (11 chauffeurs Infratec, 14 jours) — base de test uniquement
+├─ docs/                           guides d'une page : guide-chauffeur et guide-coordinateur (.html à imprimer, .pdf)
+├─ tests/                          base locale PGlite, faux Supabase, tests SQL / serveur / export / notifications /
+│                                  démonstration / navigateur Edge (Playwright)
+├─ outils/                         demo.mjs (démonstration sur le PC), extraction du logo, icônes
+├─ .env.example                    liste commentée des secrets (sans aucune vraie valeur)
 ├─ vite.config.ts, tsconfig.json, package.json
 ```
 
@@ -45,8 +49,9 @@ registre-presence-belinga/
 ```
 cd C:\Projets\registre-presence-belinga
 npm install
-npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:notif, test:app)
-npm run dev         (aperçu sur le PC : http://localhost:5173)
+npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:notif, test:demo, test:app)
+npm run dev         (aperçu sur le PC : http://localhost:5173, branché sur la VRAIE base)
+npm run build && npm run demo   (démonstration complète sur le PC, données fictives, sans la vraie base)
 ```
 
 Tous les tests utilisent une base locale en mémoire et un faux Supabase : la vraie base n'est jamais touchée.
@@ -213,6 +218,55 @@ logo tiré de la photo de la fiche papier.
     téléphone désinstallé → abonnement retiré ; message de plus de 6 h non envoyé → abandonné (plus utile) ;
     au plus 5 téléphones par compte. Le chiffrement (RFC 8291) est écrit sans bibliothèque et vérifié par le test.
 
+## Étape 7 : tests, guides et démonstration
+
+42. **Données de démonstration** (`supabase/demo/donnees_demo.sql`) : entreprise « Infratec (INF) », superviseur
+    « Gregory », 11 chauffeurs **inventés** (matricules `DEMO-INF-01` à `11`, téléphones `066 00 00 01` à `11`,
+    aucun nom de la vraie fiche papier) et les 14 jours précédant aujourd'hui, avec des profils différents :
+    01-05 réguliers, 06 souvent en retard, 07 absent tous les lundis, 08 signe à la dernière minute,
+    09 en congé justifié 3 jours, 10 absent 9 jours sur 14 (Irrégulier, alerte), 11 deux signatures « à vérifier ».
+    Le script **refuse de tourner si la base contient de vrais chauffeurs** : il n'est pas fait pour Flottemine.
+43. **Démonstration sur le PC** (`npm run build` puis `npm run demo`) : l'application complète tourne sur
+    http://127.0.0.1:5180 avec une base en mémoire chargée des données ci-dessus (rien n'est envoyé vers la vraie
+    base ni vers Google ; tout s'efface à l'arrêt). Option `npm run demo -- --heure 07:30` pour choisir l'heure
+    du Gabon simulée (5 chauffeurs ont déjà signé le jour même).
+    Coordinateur : `coordinateur@demo.local` / `Demo-Belinga-2026`. Chauffeurs : `066 00 00 01` à `11`, code PIN
+    `274913` ; au premier passage, « Demander la validation de ce téléphone » puis « Actualiser » (validé tout
+    seul en démonstration). Ces identifiants n'existent que dans la démonstration.
+44. **Guides d'une page** dans `docs/` : `guide-chauffeur` (installer, créer son compte, signer, hors ligne,
+    problèmes courants) et `guide-coordinateur` (journée type, les 4 onglets, règles). Fichiers HTML à imprimer
+    (A4, une page chacun, vérifié) et PDF prêts à distribuer.
+45. **`.env.example`** : la liste commentée des secrets ; les vraies valeurs se saisissent dans Supabase, jamais dans le dépôt.
+
+### Installer l'application sur un téléphone Android
+
+1. Ouvrir **Chrome** et aller sur https://belinga-logistique.github.io/registre-presence/
+2. Menu **⋮** › **« Ajouter à l'écran d'accueil »** (ou « Installer l'application ») › **Installer**.
+3. L'icône **Présence VL** apparaît sur l'écran d'accueil : toujours ouvrir l'application par cette icône
+   (elle s'ouvre en plein écran et fonctionne hors ligne après la première ouverture).
+4. À la première signature, autoriser la **caméra** et la **position** ; sur l'accueil, « Activer les notifications ».
+5. Mises à jour : automatiques à l'ouverture suivante, rien à réinstaller.
+
+iPhone : Safari › Partager › « Sur l'écran d'accueil » (indispensable pour les notifications).
+Coordinateur : même adresse suivie de `#/coordinateur`, sur PC ou téléphone.
+
+### Critères d'acceptation (prompt §15) et tests qui les vérifient
+
+| Critère | Vérifié par |
+|---|---|
+| 03h00 : fiche du jour, identique au modèle papier | test-sql (cycle d'une journée), test-app (fiche au format papier, captures) |
+| 04h00-10h00 : une seule signature par chauffeur actif | test-sql (03h59 refusé, 04h00 accepté, double signature refusée, RLS) |
+| Après 10h00 : signature refusée par le serveur | test-sql (09h59 accepté, 10h00 et 10h01 refusés, réouverture) |
+| 10h00 : Google Sheet + Excel du jour dans le Drive | test-export (vraie fonction, faux Google, contenu de l'Excel relu) |
+| Coordinateur : qui a signé ou non, en temps réel, photo et téléphone | test-app (deux navigateurs, tableau de bord mis à jour) |
+| Score de régularité et alertes | test-sql (formule et seuils), test-notif, test-demo (profils variés) |
+| Dimanche 19h00 : rapport hebdomadaire Sheets + Excel | test-sql (18h59 / 19h00), test-export |
+| Signature hors ligne synchronisée et marquée | test-sql (« Hors ligne à vérifier »), test-app (réseau coupé puis rétabli) |
+| Aucune erreur de console, aucun test en échec | test-app (erreurs de la page relevées), tous les groupes au vert |
+
+Seules les étapes qui dépendent du vrai Google et du vrai téléphone (notification reçue, Drive réel) restent à
+constater sur le terrain après la configuration ci-dessous.
+
 ## Mise en ligne
 
 **En ligne depuis le 06/12/2026 (version 0.3.0)** : https://belinga-logistique.github.io/registre-presence/
@@ -237,12 +291,26 @@ Reste à faire (tableau de bord Supabase, par l'utilisateur) :
 Mise à jour de l'application : `npm run build`, copier `dist/` dans la copie locale du dépôt public, puis commit + push.
 Toute évolution de la base : nouveau fichier `supabase/migrations/00NN_….sql`, testé, puis appliqué avec accord.
 
-## Installation complète (rappel)
+## Installation complète (nouveau projet Supabase)
 
-1. pg_cron et pg_net : déjà actifs sur Flottemine (vérifié le 06/12/2026).
-2. Exécuter les migrations 0001 à 0005 dans l'ordre.
-3. Créer les deux secrets du Vault : `presence_url_fonctions` et `presence_cle_service` (voir 0004).
-4. Ajouter `presence` aux schémas exposés de l'API (Supabase › Project Settings › Data API › Exposed schemas).
-5. Déployer la fonction `presence-auth` (verify_jwt désactivé) avec le secret `PRESENCE_PIN_SECRET` (64 caractères aléatoires).
-6. Créer le premier administrateur : ligne dans `presence.gestionnaires` (role `admin`), avec un compte e-mail existant.
-7. `npm run build`, puis publier le dossier `dist/` (GitHub Pages).
+Pour réinstaller ailleurs (Flottemine est déjà installé, voir « Mise en ligne »).
+
+1. **Supabase** : créer un projet ; vérifier que les extensions `pg_cron`, `pg_net` et `supabase_vault` sont actives
+   (Database › Extensions).
+2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0008` dans l'ordre (ou `supabase db push`).
+3. **Vault** : `select vault.create_secret('https://<projet>.supabase.co/functions/v1', 'presence_url_fonctions');`
+   (le secret d'appel et les clés de notification sont créés tout seuls).
+4. **API** : Project Settings › Data API › Exposed schemas › ajouter `presence` › Save.
+5. **Fonctions** : déployer `presence-auth`, `presence-export` (avec son `deno.json`) et `presence-notifier`,
+   toutes trois avec **verify_jwt désactivé** (elles vérifient elles-mêmes les droits) :
+   `supabase functions deploy presence-auth --no-verify-jwt` (idem pour les deux autres).
+6. **Secrets** (Edge Functions › Secrets, voir `.env.example`) : `PRESENCE_PIN_SECRET` (obligatoire, ne plus jamais le
+   changer), `PRESENCE_APP_URL`, puis `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (« Configurer Google » ci-dessus,
+   en remplaçant l'adresse du projet dans l'URI de redirection).
+7. **Notifications** : `select presence.appeler_edge('notifier');` une fois (crée les clés VAPID).
+8. **Premier administrateur** : Authentication › Users › Add user (e-mail + mot de passe remis en main propre), puis
+   `insert into presence.gestionnaires (user_id, nom, role) select id, 'Nom', 'admin' from auth.users where email = '…';`
+9. **Entreprises et superviseurs** : `insert into presence.entreprises (nom, code_court) …` et `presence.superviseurs`.
+10. **Application** : mettre l'adresse et la clé publiable du projet dans `app/src/config.ts`, `npm run build`,
+    publier le dossier `dist/` (GitHub Pages ou tout hébergement statique en HTTPS).
+11. **Base de démonstration seulement** : SQL Editor › `supabase/demo/donnees_demo.sql` (refusé sur une base qui a de vrais chauffeurs).

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide chauffeur — Registre de présence Belinga</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; margin: 0 auto; max-width: 190mm; font-size: 10.5pt; line-height: 1.35; padding: 8px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e2a6b; padding-bottom: 6px; margin-bottom: 8px; }
+  h1 { font-size: 17pt; margin: 0; color: #1e2a6b; }
+  header p { margin: 2px 0 0; color: #4b5563; }
+  .lien { font-family: Consolas, monospace; font-weight: bold; font-size: 11pt; color: #1e2a6b; }
+  h2 { font-size: 12pt; margin: 9px 0 4px; color: #fff; background: #1e2a6b; padding: 3px 8px; border-radius: 4px; }
+  ol, ul { margin: 3px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .encadre { border: 2px solid #16a34a; background: #f0fdf4; border-radius: 6px; padding: 6px 9px; margin-top: 8px; }
+  .alerte { border: 2px solid #dc2626; background: #fef2f2; border-radius: 6px; padding: 6px 9px; margin-top: 8px; }
+  b.bouton { background: #1e2a6b; color: #fff; padding: 0 5px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; margin-top: 3px; }
+  td { border: 1px solid #d1d5db; padding: 3px 6px; vertical-align: top; }
+  td:first-child { font-weight: 600; width: 34%; }
+  footer { margin-top: 8px; font-size: 8.5pt; color: #6b7280; text-align: center; }
+  @media print { body { padding: 0; } h2, b.bouton { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .encadre, .alerte { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Fiche de présence sur téléphone — Guide chauffeur</h1>
+    <p>Chauffeurs VL · Belinga · remplace la fiche papier « Course Attendance Sheet »</p>
+  </div>
+  <div style="text-align:right">Adresse :<br><span class="lien">belinga-logistique.github.io/registre-presence</span></div>
+</header>
+
+<div class="deux">
+<div>
+  <h2>1. Installer l'application (une seule fois)</h2>
+  <ol>
+    <li>Ouvrez l'adresse ci-dessus dans <b>Chrome</b> (Android).</li>
+    <li>Touchez <b>⋮</b> en haut à droite, puis <b>« Ajouter à l'écran d'accueil »</b> (ou « Installer l'application »).</li>
+    <li>L'icône <b>Présence VL</b> apparaît : ouvrez toujours l'application depuis cette icône.</li>
+    <li>iPhone : Safari → <b>Partager</b> → « Sur l'écran d'accueil ».</li>
+  </ol>
+
+  <h2>2. Créer mon compte (une seule fois)</h2>
+  <ol>
+    <li>Saisissez <b>votre</b> numéro (ex. 077 12 34 56) et choisissez un <b>code PIN à 6 chiffres</b>. <br>Évitez 123456, 000000, votre date de naissance.</li>
+    <li>Acceptez l'utilisation de vos données (photo, signature, position, téléphone).</li>
+    <li>Remplissez <b>Mon inscription</b> : nom, matricule, entreprise, superviseur, et prenez une <b>photo de face</b> (sans casquette ni lunettes de soleil, bien éclairé).</li>
+    <li>Attendez la <b>validation du coordinateur</b> : la page se met à jour toute seule.</li>
+  </ol>
+
+  <h2>3. Recevoir les rappels</h2>
+  <p>Sur l'accueil, touchez <b class="bouton">Activer les notifications</b> puis <b>Autoriser</b>. Vous serez prévenu à l'ouverture de la fiche et à 09h30 si vous n'avez pas encore signé.</p>
+</div>
+
+<div>
+  <h2>4. Signer ma présence (chaque jour)</h2>
+  <table>
+    <tr><td>Quand ?</td><td>De <b>04h00 à 10h00</b> (heure du Gabon). Avant 06h00 = à l'heure ; après = en retard.</td></tr>
+    <tr><td>Où ?</td><td>Sur le site, <b>GPS activé</b>.</td></tr>
+  </table>
+  <ol>
+    <li>Ouvrez l'application, puis touchez <b class="bouton">✍ Je signe ma présence</b>.</li>
+    <li><b>Étape 1 : selfie</b>. Regardez la caméra et suivez les consignes : la photo se prend toute seule.</li>
+    <li><b>Étape 2 : signature</b>. Signez avec le doigt dans le cadre, puis touchez <b class="bouton">✔ Valider ma présence</b>.</li>
+    <li>Message vert <b>« Présence enregistrée »</b> : c'est fait. Votre ligne apparaît dans la fiche du jour.</li>
+  </ol>
+  <div class="encadre">
+    <b>Pas de réseau ?</b> Signez quand même. La signature reste dans le téléphone (« en attente d'envoi ») et part toute seule dès que le réseau revient. <b>Ne désinstallez pas l'application</b> avant l'envoi.
+  </div>
+
+  <h2>5. En cas de problème</h2>
+  <table>
+    <tr><td>Code PIN oublié</td><td>Demandez au coordinateur : il vous donne un code provisoire <b>en main propre</b>, que vous changez ensuite.</td></tr>
+    <tr><td>Nouveau téléphone</td><td>Touchez « Demander la validation de ce téléphone », puis prévenez le coordinateur.</td></tr>
+    <tr><td>« À vérifier »</td><td>Photo floue, GPS hors zone… Le coordinateur contrôle : rien à refaire.</td></tr>
+    <tr><td>Absent (congé, maladie)</td><td>Prévenez le coordinateur : il note l'absence justifiée.</td></tr>
+    <tr><td>Mon historique</td><td>Accueil → <b>Mon historique</b> : vos présences du mois.</td></tr>
+  </table>
+</div>
+</div>
+
+<div class="alerte">
+  <b>Règles :</b> on signe <b>uniquement pour soi-même</b>, avec <b>son propre téléphone</b>. Ne donnez jamais votre code PIN, même à un collègue.
+  Signer à la place d'un autre est détecté (photo, téléphone, position) et signalé au coordinateur.
+</div>
+<footer>Registre de présence chauffeurs — Belinga · Questions : coordinateur logistique VL</footer>
+</body>
+</html>
