@@ -2,8 +2,8 @@
 // - Fichiers de l'application : servis depuis le téléphone (fonctionne sans réseau).
 // - Page d'accueil : réseau d'abord (pour recevoir les mises à jour), téléphone si pas de réseau.
 // - Données Supabase : jamais mises en cache ici (toujours le serveur, ou la file hors ligne de l'application).
-const CACHE = 'presence-fb764e9ec7b0';
-const FICHIERS = ["./","./assets/index-cnDT3luU.css","./assets/index-DOfZdcOL.js","./assets/face-api.esm-DMaQY5kn.js","./assets/icone-192.png","./assets/icone-512.png","./assets/logo.png","./manifest.webmanifest","./models/face_landmark_68_tiny_model-weights_manifest.json","./models/face_landmark_68_tiny_model.bin","./models/face_recognition_model-weights_manifest.json","./models/face_recognition_model.bin","./models/tiny_face_detector_model-weights_manifest.json","./models/tiny_face_detector_model.bin"];
+const CACHE = 'presence-92008a638d0c';
+const FICHIERS = ["./","./assets/index-cnDT3luU.css","./assets/index-DvPeIH_U.js","./assets/face-api.esm-DMaQY5kn.js","./assets/icone-192.png","./assets/icone-512.png","./assets/logo.png","./manifest.webmanifest","./models/face_landmark_68_tiny_model-weights_manifest.json","./models/face_landmark_68_tiny_model.bin","./models/face_recognition_model-weights_manifest.json","./models/face_recognition_model.bin","./models/tiny_face_detector_model-weights_manifest.json","./models/tiny_face_detector_model.bin"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
