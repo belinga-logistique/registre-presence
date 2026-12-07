@@ -7,7 +7,7 @@
 <style>
   @page { size: A4; margin: 12mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; margin: 0 auto; max-width: 190mm; font-size: 10.5pt; line-height: 1.35; padding: 8px; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; margin: 0 auto; max-width: 190mm; font-size: 10pt; line-height: 1.3; padding: 8px; }
   header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e2a6b; padding-bottom: 6px; margin-bottom: 8px; }
   h1 { font-size: 17pt; margin: 0; color: #1e2a6b; }
   header p { margin: 2px 0 0; color: #4b5563; }
@@ -38,7 +38,7 @@
 <div class="deux">
 <div>
   <h2>Connexion</h2>
-  <p>Ouvrez l'adresse ci-dessus et connectez-vous avec votre <b>e-mail et mot de passe</b> (remis en main propre). L'application a 4 onglets : <b>Aujourd'hui · Chauffeurs · Régularité · Fiches et rapports</b>.</p>
+  <p>Ouvrez l'adresse ci-dessus et connectez-vous avec votre <b>e-mail et mot de passe</b> (remis en main propre). L'application a 5 onglets : <b>Aujourd'hui · Ambulanciers · Chauffeurs · Régularité · Fiches et rapports</b>.</p>
 
   <h2>La journée (tout est automatique)</h2>
   <table>
@@ -68,6 +68,13 @@
     <li><b>Nouveau téléphone</b> : <b class="bouton">Valider le téléphone</b> seulement après avoir vu le chauffeur.</li>
     <li><b>Code PIN oublié</b> : un code provisoire s'affiche. Remettez-le <b>en main propre, jamais par WhatsApp</b>. Le chauffeur le change à la connexion.</li>
     <li><b>Téléphone perdu</b> : délie le téléphone. <b>Suspendre</b> / <b>Réactiver</b> : départ ou retour d'un chauffeur.</li>
+  </ul>
+
+  <h2>Onglet « 🚑 Ambulanciers »</h2>
+  <ul>
+    <li>Saisissez pour chaque ambulancier la <b>date d'entrée</b>, le <b>site</b> et le <b>poste</b> (jour / nuit) : la sortie (14 j) et le retour (7 j) se calculent.</li>
+    <li>Cartes des 5 sites : en <b style="color:#b91c1c">rouge</b> = aucun ambulancier prévu. Liste des <b>relèves</b> des 7 jours (orange à J-3).</li>
+    <li>Postes : jour 05h00–08h00 (retard après 06h15), nuit 17h00–20h00 (retard après 18h15). <b class="bouton">⬇ Télécharger le planning</b>.</li>
   </ul>
 
   <h2>Onglet « Régularité »</h2>
