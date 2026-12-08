@@ -290,6 +290,8 @@ constater sur le terrain après la configuration ci-dessous.
     prévus ») s'affiche sur la fiche et dans la colonne « Lieu de signature / Signing Location » du rapport Excel.
     Fiche VL › carte « Lieux de signature des chauffeurs VL » : l'administrateur, sur place, touche « 📍 Utiliser ma
     position actuelle » (précision affichée ; au-delà de 50 m, conseil de recommencer à découvert).
+    v0.9.1 : ou « Utiliser la position de cette signature » — les chauffeurs relèvent le lieu en signant sur place ;
+    l'administrateur choisit une de leurs signatures récentes (30 jours, précision affichée) et la valide.
     Y sont attendus les ambulanciers sur site ce jour-là pour ce poste. La fiche VL est inchangée.
 50. **GPS** : position demandée à chaque signature. Sans position → « À vérifier » (GPS absent) ; signée depuis un
     autre site que celui de la rotation → « À vérifier » (autre site, site prévu / détecté affichés) ; hors de tout site
