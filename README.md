@@ -285,6 +285,11 @@ constater sur le terrain après la configuration ci-dessous.
     Modifiables ensuite par l'administrateur : onglet Ambulanciers › « Horaires des postes » (début / fin du poste,
     ouverture, retard, rappel, clôture ; bouton « Calculer depuis le début du poste » ; motif obligatoire ; deux plages
     de signature qui se chevauchent sont refusées ; la fiche du jour pas encore ouverte est mise à jour) — migration 0011 (v0.8.2).
+54. **Lieux de signature** (v0.9.0, migration 0012) : chaque site a un usage (ambulanciers, chauffeurs VL ou les deux).
+    Libreville est ajouté pour les chauffeurs VL. Le lieu où chacun a signé (📍 Belinga, Libreville, « hors des lieux
+    prévus ») s'affiche sur la fiche et dans la colonne « Lieu de signature / Signing Location » du rapport Excel.
+    Fiche VL › carte « Lieux de signature des chauffeurs VL » : l'administrateur, sur place, touche « 📍 Utiliser ma
+    position actuelle » (précision affichée ; au-delà de 50 m, conseil de recommencer à découvert).
     Y sont attendus les ambulanciers sur site ce jour-là pour ce poste. La fiche VL est inchangée.
 50. **GPS** : position demandée à chaque signature. Sans position → « À vérifier » (GPS absent) ; signée depuis un
     autre site que celui de la rotation → « À vérifier » (autre site, site prévu / détecté affichés) ; hors de tout site
@@ -329,7 +334,7 @@ Pour réinstaller ailleurs (Flottemine est déjà installé, voir « Mise en lig
 
 1. **Supabase** : créer un projet ; vérifier que les extensions `pg_cron`, `pg_net` et `supabase_vault` sont actives
    (Database › Extensions).
-2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0011` dans l'ordre (ou `supabase db push`).
+2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0012` dans l'ordre (ou `supabase db push`).
 3. **Vault** : `select vault.create_secret('https://<projet>.supabase.co/functions/v1', 'presence_url_fonctions');`
    (le secret d'appel et les clés de notification sont créés tout seuls).
 4. **API** : Project Settings › Data API › Exposed schemas › ajouter `presence` › Save.
