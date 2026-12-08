@@ -1,6 +1,6 @@
 # Registre de Présence Chauffeurs Belinga
 
-Registre numérique de la fiche papier « Feuille de présence au cours / Course Attendance Sheet »
+Registre numérique « Registre de présence journalière au poste » (remplace la fiche papier « Course Attendance Sheet »)
 (prise de service quotidienne des chauffeurs VL, Fortescue Belinga).
 Prompt de référence : `C:\Users\HP\Documents\application de fiche de presence.txt`.
 
@@ -15,6 +15,7 @@ Prompt de référence : `C:\Users\HP\Documents\application de fiche de presence.
 | 5 | Exports Excel (exceljs) puis Google Sheets (Drive du coordinateur) | **Terminée** (103 tests d'export ; navigateur 164 OK) |
 | 6 | Régularité, anomalies et alertes (écran Régularité, notifications sur téléphone) | **Terminée** (test-notif 67, test-sql 184, navigateur 185) |
 | 7 | Tests de bout en bout, README, guides d'une page, données de démonstration, `.env.example` | **Terminée** (630 tests : sql 184, auth 73, export 104, notif 67, démo 17, navigateur 185) |
+| v0.8.0 | Chauffeurs ambulanciers sur 5 sites (rotations 14 j / 7 j, postes de jour et de nuit, contrôle GPS par site, relèves, couverture, planning) | **En ligne depuis le 07/12/2026** (sql 184, ambu 82, auth 73, export 104, notif 67, démo 23, navigateur 185 + 49) |
 
 ## Arborescence
 
@@ -49,7 +50,7 @@ registre-presence-belinga/
 ```
 cd C:\Projets\registre-presence-belinga
 npm install
-npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:notif, test:demo, test:app)
+npm test            (ou séparément, conseillé sur ce PC : test:sql, test:auth, test:export, test:notif, test:demo, test:ambu, test:app)
 npm run dev         (aperçu sur le PC : http://localhost:5173, branché sur la VRAIE base)
 npm run build && npm run demo   (démonstration complète sur le PC, données fictives, sans la vraie base)
 ```
@@ -267,6 +268,35 @@ Coordinateur : même adresse suivie de `#/coordinateur`, sur PC ou téléphone.
 Seules les étapes qui dépendent du vrai Google et du vrai téléphone (notification reçue, Drive réel) restent à
 constater sur le terrain après la configuration ci-dessous.
 
+## Version 0.8.0 : chauffeurs ambulanciers
+
+46. **Qui ?** Chaque chauffeur a un service : `vl` (fiche VL comme avant) ou `ambu`. À l'inscription : « Je suis :
+    Chauffeur VL / Chauffeur ambulancier ». Le coordinateur peut changer le service (onglet Chauffeurs, motif obligatoire).
+47. **Sites** (`presence.sites`) : Belinga, Batouala, Fly Camp, Makokou, Ikei Boka Boka, avec centre GPS et rayon,
+    repris de l'application Localisation Chauffeurs. **Fly Camp n'a pas encore de coordonnées** : un administrateur
+    les saisit dans l'onglet Ambulanciers (« Modifier la zone GPS », on peut coller « lat, lon » depuis Google Maps).
+48. **Rotations** (`presence.rotations`) : le coordinateur saisit la date d'entrée, le site et le poste (jour ou nuit) ;
+    la sortie est calculée (entrée + 14 jours) sauf si on la donne ; le retour = sortie + 7 jours. Sans nouvelle saisie,
+    les cycles suivants sont projetés automatiquement (« dates calculées »). Barre de progression sur le téléphone
+    de l'ambulancier et dans l'onglet Ambulanciers (orange à 3 jours de la sortie).
+49. **Deux fiches par jour en plus** (seulement s'il existe un ambulancier actif) : poste de jour `PRES-AMB-J-…`
+    (poste 05h30–17h30 : signature de 04h30 à 07h30, retard après 05h45) et poste de nuit `PRES-AMB-N-…` (poste 16h30–06h30 :
+    signature de 15h30 à 18h30, retard après 16h45). Horaires corrigés par la migration 0010 (v0.8.1).
+    Modifiables ensuite par l'administrateur : onglet Ambulanciers › « Horaires des postes » (début / fin du poste,
+    ouverture, retard, rappel, clôture ; bouton « Calculer depuis le début du poste » ; motif obligatoire ; deux plages
+    de signature qui se chevauchent sont refusées ; la fiche du jour pas encore ouverte est mise à jour) — migration 0011 (v0.8.2).
+    Y sont attendus les ambulanciers sur site ce jour-là pour ce poste. La fiche VL est inchangée.
+50. **GPS** : position demandée à chaque signature. Sans position → « À vérifier » (GPS absent) ; signée depuis un
+    autre site que celui de la rotation → « À vérifier » (autre site, site prévu / détecté affichés) ; hors de tout site
+    → « À vérifier » (hors zone). Lien « 📍 Voir sur la carte » (Google Maps) sur le tableau de bord.
+51. **Alertes** : site sans ambulancier à la clôture d'un poste (grave) ; relève à prévoir de J-3 au jour de sortie ;
+    dépassement (signature alors que la rotation est en repos) ; ambulancier sans rotation saisie.
+52. **Rapports** : un Excel par poste (`presence-ambulanciers-jour-AAAA-MM-JJ.xlsx`), lignes classées par site,
+    tableau « Couverture des sites » dans la synthèse. **Planning** : bouton « Télécharger le planning » (fichier
+    tableur ouvert par Excel : situation du jour, sortie, retour et deux cycles suivants).
+53. Migration `0009_ambulanciers.sql` (rejouable) ; les tests `test-ambu.mjs` (base) et `test-app-ambu.mjs`
+    (navigateur) couvrent le parcours. Démonstration : 8 ambulanciers fictifs `067 00 00 01` à `08`.
+
 ## Mise en ligne
 
 **En ligne depuis le 06/12/2026 (version 0.3.0)** : https://belinga-logistique.github.io/registre-presence/
@@ -287,6 +317,8 @@ Reste à faire (tableau de bord Supabase, par l'utilisateur) :
    ci-dessus. Le secret `presence_cle_service` n'est plus utilisé.
 5. Étape 6 : migration 0008, fonction `presence-notifier` (verify_jwt désactivé), puis
    `select presence.appeler_edge('notifier')` une fois pour créer les clés de notification.
+6. Version 0.8.0 : migration 0009, redéploiement de `presence-export`, publication de l'application ; puis
+   coordonnées de Fly Camp et saisie des rotations des ambulanciers.
 
 Mise à jour de l'application : `npm run build`, copier `dist/` dans la copie locale du dépôt public, puis commit + push.
 Toute évolution de la base : nouveau fichier `supabase/migrations/00NN_….sql`, testé, puis appliqué avec accord.
@@ -297,7 +329,7 @@ Pour réinstaller ailleurs (Flottemine est déjà installé, voir « Mise en lig
 
 1. **Supabase** : créer un projet ; vérifier que les extensions `pg_cron`, `pg_net` et `supabase_vault` sont actives
    (Database › Extensions).
-2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0008` dans l'ordre (ou `supabase db push`).
+2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0011` dans l'ordre (ou `supabase db push`).
 3. **Vault** : `select vault.create_secret('https://<projet>.supabase.co/functions/v1', 'presence_url_fonctions');`
    (le secret d'appel et les clés de notification sont créés tout seuls).
 4. **API** : Project Settings › Data API › Exposed schemas › ajouter `presence` › Save.
