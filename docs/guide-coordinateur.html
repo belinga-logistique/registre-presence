@@ -43,10 +43,9 @@
   <h2>La journée (tout est automatique)</h2>
   <table>
     <tr><td>03h00</td><td>La fiche du jour est préparée.</td></tr>
-    <tr><td>04h00</td><td>Ouverture : les chauffeurs sont prévenus.</td></tr>
-    <tr><td>06h00</td><td>Après cette heure, une signature est « En retard ».</td></tr>
-    <tr><td>09h30</td><td>Rappel aux chauffeurs qui n'ont pas signé.</td></tr>
-    <tr><td>10h00</td><td>Clôture, puis rapport <b>Excel</b> (et Google Sheet si Google est connecté).</td></tr>
+    <tr><td>05h00</td><td>Ouverture pour les <b>autres sites</b> (à l'heure jusqu'à 05h45, rappel 05h30).</td></tr>
+    <tr><td>06h00</td><td>Ouverture pour <b>Libreville</b> (à l'heure jusqu'à 06h30, rappel 06h15). Avant 06h00, refusé.</td></tr>
+    <tr><td>08h00</td><td>Clôture : sans signature = absent. Rapport <b>Excel</b> (et Google Sheet si Google est connecté).</td></tr>
   </table>
 
   <h2>Onglet « Aujourd'hui »</h2>
@@ -56,8 +55,9 @@
     <li><b class="bouton">Justifier</b> : congé, maladie, repos, mission (motif obligatoire).</li>
     <li><b class="bouton">Présence manuelle</b> : chauffeur présent sans téléphone (motif obligatoire, tracé).</li>
     <li>Signatures <b>« À vérifier »</b> (photo, GPS, horloge, hors ligne) : regardez la photo puis <b>Valider</b> ou <b>Rejeter</b>. Le 📍 indique le lieu de signature.</li>
+    <li>Fiche VL en <b>deux parties</b> : chauffeurs de Libreville, chauffeurs des autres sites. Lieu d'un chauffeur : onglet Chauffeurs › <b class="bouton">Passer à Libreville</b>.</li>
     <li><b>Imprimer la fiche</b> : même présentation que la fiche papier.</li>
-    <li>Oubli après 10h00 : <b>Rouvrir la fiche</b> (le jour même, 12 h au plus, motif obligatoire).</li>
+    <li>Oubli après 08h00 : <b>Rouvrir la fiche</b> (le jour même, 12 h au plus, motif obligatoire).</li>
   </ul>
 </div>
 
@@ -78,7 +78,7 @@
   </ul>
 
   <h2>Onglet « Régularité »</h2>
-  <p>Score sur 100 par chauffeur (présence, ponctualité, anomalies), recalculé chaque jour après 10h00 :
+  <p>Score sur 100 par chauffeur (présence, ponctualité, anomalies), recalculé chaque jour après la clôture :
     <b style="color:#15803d">Régulier</b> · <b style="color:#c2410c">À surveiller</b> · <b style="color:#b91c1c">Irrégulier</b>.
     Touchez un chauffeur pour voir son calendrier sur 90 jours, ses jours d'absence et ses alertes.</p>
 

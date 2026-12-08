@@ -65,9 +65,9 @@ exemples à ouvrir dans `tests/captures/exemple-*.xlsx` (données fictives).
 | Heure | Action | Fonction | pg_cron (UTC) |
 |---|---|---|---|
 | 03h00 | Fiche du jour créée (PREPAREE), code `PRES-VL-AAAAMMJJ` | `creer_fiche_du_jour()` | `0 2 * * *` |
-| 04h00 | Ouverture + notification aux chauffeurs | `ouvrir_fiche()` | `0 3 * * *` |
-| 09h30 | Rappel aux non-signés + alerte coordinateur | `rappel_non_signes()` | `30 8 * * *` |
-| 10h00 | Clôture, absents, rapport en file, scores | `cloturer_fiche_et_exporter()` | `0 9 * * *` |
+| 05h00 | Ouverture + notification aux chauffeurs (Libreville : signature à partir de 06h00) | `ouvrir_fiche()` | `0 4 * * *` |
+| 05h30 / 06h15 | Rappel aux non-signés des autres sites / de Libreville + alerte coordinateur | `rappel_non_signes()` | `30 4 * * *`, `15 5 * * *` |
+| 08h00 | Clôture, absents, rapport en file, scores | `cloturer_fiche_et_exporter()` | `0 7 * * *` |
 | Dim. 19h00 | Rapport hebdomadaire en file | `programmer_rapport_hebdomadaire()` | `0 18 * * 0` |
 | toutes les 5 min | Rattrapage de toute échéance manquée + relance des envois | `tic()` | `*/5 * * * *` |
 
@@ -292,6 +292,13 @@ constater sur le terrain après la configuration ci-dessous.
     position actuelle » (précision affichée ; au-delà de 50 m, conseil de recommencer à découvert).
     v0.9.1 : ou « Utiliser la position de cette signature » — les chauffeurs relèvent le lieu en signant sur place ;
     l'administrateur choisit une de leurs signatures récentes (30 jours, précision affichée) et la valide.
+55. **Fiche VL par lieu** (v0.10.0, migration 0013) : chaque chauffeur VL a un lieu de travail, choisi à l'inscription
+    (« Libreville » ou « Autres sites ») et modifiable par le coordinateur (onglet Chauffeurs, motif obligatoire, tracé).
+    Autres sites : signature de 05h00 à 05h45 (à l'heure), en retard ensuite. Libreville : de 06h00 à 06h30, en retard
+    ensuite, refusée avant 06h00 (« La signature ouvre à 06h00 pour Libreville »). Fermeture à 08h00 pour tous : les
+    non-signés deviennent absents. Rappels par lieu (05h30 et 06h15). La fiche (écran, impression, Excel) a une partie
+    par lieu ; le tableau de bord montre « Présence par lieu ». Table `lieux_vl` (horaires de Libreville ; les autres
+    sites suivent les réglages de la fiche VL). Les chauffeurs déjà inscrits sont dans « Autres sites ».
     Y sont attendus les ambulanciers sur site ce jour-là pour ce poste. La fiche VL est inchangée.
 50. **GPS** : position demandée à chaque signature. Sans position → « À vérifier » (GPS absent) ; signée depuis un
     autre site que celui de la rotation → « À vérifier » (autre site, site prévu / détecté affichés) ; hors de tout site
@@ -336,7 +343,7 @@ Pour réinstaller ailleurs (Flottemine est déjà installé, voir « Mise en lig
 
 1. **Supabase** : créer un projet ; vérifier que les extensions `pg_cron`, `pg_net` et `supabase_vault` sont actives
    (Database › Extensions).
-2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0012` dans l'ordre (ou `supabase db push`).
+2. **Base** : SQL Editor › exécuter `supabase/migrations/0001` à `0013` dans l'ordre (ou `supabase db push`).
 3. **Vault** : `select vault.create_secret('https://<projet>.supabase.co/functions/v1', 'presence_url_fonctions');`
    (le secret d'appel et les clés de notification sont créés tout seuls).
 4. **API** : Project Settings › Data API › Exposed schemas › ajouter `presence` › Save.
